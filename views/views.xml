@@ -1,0 +1,156 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <!-- Vista tipo lista  -->
+    <record model="ir.ui.view" id="catalogo_videoclub.list">
+      <field name="name">catalogo_videoclub list</field>
+      <field name="model">catalogo.videoclub</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name" />
+          <field name="tipo" />
+          <field name="fecha" />
+          <field name="precio" />
+          <field name="ean" />
+          <field name="director_id" />
+          <field name="productora_id" />
+          <field name="image" widget="image" width="40" height="40" />
+        </list>
+      </field>
+    </record>
+
+    <!-- Vista tipo formulario  -->
+    <record model="ir.ui.view" id="catalogo_videoclub.form">
+      <field name="name">catalogo_videoclub form</field>
+      <field name="model">catalogo.videoclub</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name" />
+              <field name="tipo" />
+              <field name="fecha" />
+              <field name="precio" />
+              <field name="ean" />
+              <field name="director_id" />
+              <field name="productora_id" />
+            </group>
+            <group>
+              <field name="precio_recarga" readonly="1" />
+            </group>
+            <group>
+              <field name="image" widget="image" />
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Vista tipo KABNBAN  -->
+    <record model="ir.ui.view" id="catalogo_videoclub.kanban">
+      <field name="name">catalogo_videoclub kanban</field>
+      <field name="model">catalogo.videoclub</field>
+      <field name="arch" type="xml">
+        <templates>
+          <t t-name="kanban-box">
+            <div class="o_kanban_record o_kanban_global_click">
+              <div class="o_kanban_image">
+                <img t-att-src="kanban_image('catalogo.videoclub', 'image', record.id.raw_value)" />
+              </div>
+              <div class="o_kanban_details">
+                <strong>
+                  <field name="name" />
+                </strong>
+                <div>Precio: <field name="precio" /></div>
+                <div>Director: <field name="director_id" /></div>
+                <div>Precio Recarga: <span style="color:red; font-weight:bold;">
+                    <field name="precio_recarga" widget="monetary" />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </field>
+    </record>
+
+    <!-- Vista tipo Search -->
+    <record model="ir.ui.view" id="catalogo_videoclub.search">
+      <field name="name">catalogo_videoclub search</field>
+      <field name="model">catalogo.videoclub</field>
+      <field name="arch" type="xml">
+        <search string="Peliculas">
+          <!-- Búsquedas normales -->
+          <field name="name" />
+          <field name="director_id" />
+          <filter string="productora_id" />
+
+          <!-- Filtros normales (Con este miro la fecha, pero puede ser más simple)-->
+          <filter string="Fecha antes 2000" name="Antes 2000"
+            domain=" [('fecha' , '&lt;' , '2000-01-01' )]" />
+
+          <!-- Por agrupaciones -->
+          <group string="Agrupar por">
+            <filter
+              string="Director"
+              name="Grupo por diretor"
+              context="{'group_by': 'director_id'}" />
+            <filter
+              string="Productora"
+              name="Grupo por productora"
+              context="{'group_by':'productora_id'}" />
+          </group>
+
+        </search>
+      </field>
+    </record>
+
+    <!-- Actions para abrir las vistas -->
+
+    <record model="ir.actions.act_window" id="catalogo_videoclub.action_window">
+      <field name="name">Todas las Peliculas</field>
+      <field name="res_model">catalogo.videoclub</field>
+      <field name="view_mode">list,form,kanban</field>
+      <!-- La search siempre se referencia desde la action principal-->
+      <field name="search_view_id" ref="catalogo_videoclub.search"></field>
+    </record>
+
+    <!-- Hay que asociar el resto de vistas-->
+    <record id="action_peliculas_all_list" model="ir.actions.act_window.view">
+      <field name="sequence"
+        eval="1" />
+      <field name="view_mode">list</field>
+      <field name="view_id" ref="catalogo_videoclub.list" />
+      <field name="act_window_id" ref="catalogo_videoclub.action_window" />
+    </record>
+    
+    <!-- Lo mismo con el resto de vistas-->
+    <record id="action_peliculas_all_form" model="ir.actions.act_window.view">
+      <field name="sequence"
+        eval="2" />
+      <field name="view_mode">form</field>
+      <field name="view_id" ref="catalogo_videoclub.form" />
+      <field name="act_window_id" ref="catalogo_videoclub.action_window" />
+    </record>
+
+    <record id="action_peliculas_all_kanban" model="ir.actions.act_window.view">
+      <field name="sequence"
+        eval="3" />
+      <field name="view_mode">kanban</field>
+      <field name="view_id" ref="catalogo_videoclub.kanban" />
+      <field name="act_window_id" ref="catalogo_videoclub.action_window" />
+    </record>
+
+    <!-- Top menu item -->
+
+    <menuitem name="catalogo_videoclub" id="catalogo_videoclub.menu_root"/>
+
+    <!-- menu categories -->
+    
+    <menuitem name="Menu Peliculas"
+      id="catalogo_videoclub.menu_1"
+      parent="catalogo_videoclub.menu_root"
+      action="catalogo_videoclub.action_window" />
+
+  </data>
+</odoo>

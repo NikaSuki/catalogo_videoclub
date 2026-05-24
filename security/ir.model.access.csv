@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_catalogo_videoclub_catalogo_videoclub,catalogo_videoclub.catalogo_videoclub,model_catalogo_videoclub,base.group_user,1,1,1,1
+
+access_pelicula_read,acceso_pelicula_lectura,model_catalogo_videoclub,group_pelicula_readonly,1,0,0,0
+
+access_pelicula_manager,acceso_pelicula_gestion,model_catalogo_videoclub,group_pelicula_manager,1,1,1,1

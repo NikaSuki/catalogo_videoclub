@@ -1,0 +1,15 @@
+<odoo>
+
+    <!-- Grupo solo lectura -->
+    <record id="group_pelicula_readonly" model="res.groups">
+        <field name="name">Peliculas: Solo lectura</field>
+        <field name="category_id" ref="base.module_category_hidden" />
+    </record>
+
+    <!-- Grupo con permisos de edición -->
+    <record id="group_pelicula_manager" model="res.groups">
+        <field name="name">Peliculas: Gestión</field>
+        <field name="category_id" ref="base.module_category_hidden" />
+    </record>
+
+</odoo>
